@@ -1,0 +1,232 @@
+>>> Context which help you to understand what i want to do or what i have already done exactly.
+
+
+1. Project Goal
+
+Nexus desktop app ke liye production-level packaging, auto-update system, aur Microsoft Store deployment planning karna.
+
+🔵 2. Final Architecture — 2 Separate Builds
+
+We decided to maintain two completely different release pipelines:
+
+1️⃣ GitHub Release Build
+
+Normal installer (.exe)
+
+Includes electron-updater auto-update system
+
+Distributed outside Microsoft Store
+
+Users install EXE → app auto-updates (latest.yml + blockmap)
+
+Hosted on a separate GitHub Releases repository
+
+2️⃣ Microsoft Store Build
+
+No electron-updater
+
+Packaged as MSIX
+
+Updates handled by Microsoft Store CDN
+
+Separate build script + configuration
+
+Thus, build once for GitHub, build again for Store.
+
+🔵 3. Auto-Update Decision
+
+We analyzed the options:
+
+✔ GitHub Release Auto-Updates
+
+Easiest
+
+Professional
+
+Free hosting
+
+Electron fully supports it
+
+No need to host our own updater backend
+
+Can publish pre-release versions for testing
+
+✔ Hosted Backend Alternative (custom endpoint)
+
+Possible
+
+But not needed (extra complexity)
+
+GitHub Releases already handles versioning, downloads, checksums
+
+Professional apps use GitHub Releases (VSCode, Postman, Obsidian)
+
+Final Decision → Use GitHub Releases for EXE auto-updates.
+
+🔵 4. GitHub Release Strategy
+
+We decided to create a separate repo:
+
+NexusAI-Desktop-Releases
+
+
+Purpose:
+
+Only holds release files
+
+No source code
+
+Contains:
+
+.exe
+
+.exe.blockmap
+
+latest.yml
+
+Electron-updater pulls files directly from GitHub CDN.
+
+🔵 5. electron-builder.yml Changes
+
+We will add:
+
+publish:
+  provider: github
+  owner: <your-owner-name>
+  repo: NexusAI-Desktop-Releases
+
+
+This enables automatic upload to Release repo.
+
+🔵 6. main.ts AutoUpdate Integration
+
+We add:
+
+import { autoUpdater } from "electron-updater";
+
+function setupAutoUpdater() {
+  autoUpdater.autoDownload = true;
+
+  autoUpdater.on("update-available", () => {
+    console.log("Update available...");
+  });
+
+  autoUpdater.on("update-downloaded", () => {
+    autoUpdater.quitAndInstall();
+  });
+
+  autoUpdater.on("error", (e) => console.error("Update failed:", e));
+
+  autoUpdater.checkForUpdatesAndNotify();
+}
+
+app.whenReady().then(() => {
+  createWindow();
+  if (!isDev) setupAutoUpdater();
+});
+
+
+Production build = auto-update ON
+Dev build = auto-update OFF
+
+🔵 7. Build Scripts (GitHub Release Build)
+
+Add to package.json:
+
+"scripts": {
+  "publish:win": "npm run compile && npm run build:frontend && electron-builder --win --publish always"
+}
+
+
+Running:
+
+npm run publish:win
+
+
+Will:
+
+Build TS backend
+
+Build Vite frontend
+
+Generate EXE installer
+
+Generate latest.yml
+
+Upload everything automatically to Releases repo
+
+🔵 8. Microsoft Store Build
+
+Separate script
+
+Disable auto-updater
+
+Package as MSIX
+
+Upload to Microsoft Partner Center
+
+Store handles updates
+
+This ensures compliance with Microsoft Store rules.
+
+🔵 9. Why Auto Update Must Be Disabled for Store
+
+Microsoft Store apps must use Store’s update pipeline
+
+Store blocks external updaters
+
+VS Code, Discord, Spotify — all do the same:
+
+EXE version → self-updates
+
+Store version → store-updates
+
+We follow same pattern.
+
+🔵 10. Testing & Staging Plan
+
+Before Microsoft Store:
+
+Build EXE
+
+Publish to GitHub as pre-release
+
+Install locally
+
+Release minor update
+
+Upload again
+
+App auto-updates → verify all modules
+
+If stable → Production release
+
+No code signing certificate required until Microsoft Store onboarding.
+
+🔵 11. Final Folder Structure Understanding
+
+Your project has:
+
+/nexus-frontend  → Vite frontend
+/nexus-electron → Electron (main process)
+
+
+Frontend build copied to resources via extraResources.
+
+Electron load order:
+
+Dev → localhost:8080
+
+Prod → file://.../dist/index.html
+
+Everything works.
+
+🔵 12. Future Steps Confirmed
+
+Once all above is in place:
+
+✔ Auto-updater will work properly
+✔ GitHub releases repo will host updates
+✔ App will detect version changes
+✔ Microsoft Store branch will stay independent
+✔ Project becomes professional-grade production-ready

@@ -1,0 +1,61 @@
+{
+  "version": "1.0.0",
+  "appName": "NexusApp (Individual Edition)",
+  "appearance": {
+    "theme": "system",
+    "language": "en",
+    "accentColor": "#61dafbaa"
+  },
+  "models": {
+    "defaultModel": null,
+    "autoUpdateModels": true,
+    "providers": {
+      "openai": {
+        "enabled": false,
+        "baseUrl": "https://api.openai.com/v1"
+      },
+      "groq": {
+        "enabled": false,
+        "baseUrl": "https://api.groq.com/openai/v1"
+      },
+      "perplexity": {
+        "enabled": false,
+        "baseUrl": "https://api.perplexity.ai"
+      },
+      "gemini": {
+        "enabled": false,
+        "baseUrl": "https://generativelanguage.googleapis.com/v1beta"
+      },
+      "custom": {
+        "enabled": false,
+        "baseUrl": ""
+      },
+      "ollama": {
+        "enabled": true,
+        "baseUrl": "http://localhost:11434"
+      }
+    }
+  },
+  "storage": {
+    "maxCacheSize": "5GB",
+    "clearCacheOnExit": false,
+    "autoSaveChats": true,
+    "maxConversationHistory": 1000
+  },
+  "privacy": {
+    "telemetryEnabled": false,
+    "crashReportsEnabled": false,
+    "localOnly": true
+  },
+  "features": {
+    "offlineMode": true,
+    "fileUploads": true,
+    "voiceInput": false,
+    "imageGeneration": false
+  },
+  "updates": {
+    "autoCheck": true,
+    "autoDownload": false,
+    "channel": "stable"
+  }
+}

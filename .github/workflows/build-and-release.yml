@@ -1,0 +1,131 @@
+name: Build and Release with Code Signing
+
+on:
+  push:
+    tags:
+      - 'v*'  # Trigger on version tags: v1.0.0, v1.0.1, etc.
+
+permissions:
+  contents: write  # Allow creating releases
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      
+      - name: Install Dependencies (Frontend)
+        run: |
+          cd openwebui-v1-frontend
+          npm install
+          npm run build
+          cd ..
+      
+      - name: Install Dependencies (Electron)
+        shell: bash
+        run: |
+          cd soveriegn-electron
+          npm install
+      
+      - name: Prepare Code Signing Certificate
+        shell: powershell
+        run: |
+          # Decode Base64 certificate from GitHub Secret
+          $certBytes = [System.Convert]::FromBase64String("${{ secrets.WINDOWS_CERT_DATA }}")
+          # Create certificate directory
+          mkdir -Force "C:\Certs" | Out-Null
+          # Write certificate file
+          Set-Content -Path "C:\Certs\certificate.pfx" -Value $certBytes -AsByteStream
+          Write-Host "✅ Certificate prepared"
+      
+      - name: Build Electron App with Code Signing
+        shell: bash
+        run: |
+          cd soveriegn-electron
+          npm run build:win
+        env:
+          CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+      
+      - name: Verify Code Signature
+        shell: powershell
+        run: |
+          $exePath = "soveriegn-electron\build\resources\SovereignApp.exe"
+          if (Test-Path $exePath) {
+            $signature = Get-AuthenticodeSignature $exePath
+            Write-Host "Signature Status: $($signature.Status)"
+            Write-Host "Signer: $($signature.SignerCertificate.SubjectName.Name)"
+          } else {
+            Write-Host "❌ Executable not found at $exePath"
+            exit 1
+          }
+      
+      - name: Create Release with Signed Installer
+        uses: softprops/action-gh-release@v1
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: |
+            soveriegn-electron/build/SovereignApp-Setup-*.exe
+            soveriegn-electron/build/SovereignApp-Setup-*.exe.blockmap
+          draft: false
+          prerelease: false
+          body: |
+            ## SovereignApp Release ${{ github.ref_name }}
+            
+            ### ✅ Code Signed Installer
+            - **Signer:** 360 SAAS Pyt Ltd
+            - **Certificate:** DigiCert Code Signing
+            - **Status:** Ready to download without warnings
+            
+            ### 📦 Supported Platforms
+            - Windows 10/11 (64-bit) ✅
+            - Windows 10/11 (32-bit) ✅
+            
+            ### 🔐 Security Info
+            - All executables are digitally signed
+            - Timestamp authority included
+            - Safe to install without "Unknown Publisher" warning
+            
+            ### 📥 Installation
+            1. Download `SovereignApp-Setup-<version>.exe`
+            2. Run the installer
+            3. Accept UAC prompt (if shown)
+            4. Follow installation wizard
+            
+            ### 📝 Release Notes
+            See [CHANGELOG.md](../main/CHANGELOG.md) for details.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      
+      - name: Cleanup Certificate
+        if: always()
+        shell: powershell
+        run: |
+          # Remove certificate after build (security)
+          Remove-Item -Path "C:\Certs\certificate.pfx" -Force -ErrorAction SilentlyContinue
+          Write-Host "✅ Cleanup complete"
+
+  build-macos:
+    # Optional: Uncomment when ready to support macOS
+    # runs-on: macos-latest
+    # ... similar structure with Apple signing ...
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "macOS build not configured yet. Contact DevOps team."
+
+  create-release-notes:
+    needs: [build-windows]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Post Release Notification
+        run: |
+          echo "✅ Release published successfully!"
+          echo "Download signed installer from: https://github.com/${{ github.repository }}/releases/tag/${{ github.ref_name }}"

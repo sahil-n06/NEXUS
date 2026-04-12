@@ -1,0 +1,203 @@
+/* Custom Markdown Styles for Chat Messages */
+
+/* Ensure message container respects parent width */
+.prose {
+  max-width: none !important;
+  width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  box-sizing: border-box;
+}
+
+/* Ensure all direct children respect width */
+.prose > * {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
+}
+
+/* Code block styling - with max-width constraint */
+.prose pre {
+  @apply bg-muted border border-border rounded-lg p-2 overflow-x-auto my-3;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  max-width: 100% !important;
+  word-wrap: break-word;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.prose pre code {
+  @apply block;
+  max-width: 100%;
+  width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+/* Inline code styling - with word break */
+.prose :not(pre) > code {
+  @apply bg-muted text-primary px-1 py-0.5 rounded text-sm font-mono border border-border/50;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+/* Remove default code block pseudo elements */
+.prose code::before,
+.prose code::after {
+  content: none !important;
+}
+
+/* Heading styles */
+.prose h1 {
+  @apply text-xl font-bold text-foreground mb-3 mt-4 first:mt-0;
+}
+
+.prose h2 {
+  @apply text-lg font-bold text-foreground mb-2 mt-3 first:mt-0;
+}
+
+.prose h3 {
+  @apply text-base font-semibold text-foreground mb-2 mt-3 first:mt-0;
+}
+
+/* List styles */
+.prose ul {
+  @apply list-disc pl-3 space-y-1 my-2;
+}
+
+.prose ol {
+  @apply list-decimal pl-3 space-y-1 my-2;
+}
+
+.prose li {
+  @apply text-foreground;
+}
+
+.prose li::marker {
+  @apply text-muted-foreground;
+}
+
+/* Link styles */
+.prose a {
+  @apply text-primary no-underline hover:underline;
+}
+
+/* Blockquote styles - with max-width */
+.prose blockquote {
+  @apply border-l-4 border-primary pl-2 italic text-muted-foreground my-3;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+/* Table styles - with responsive wrapper */
+.prose table {
+  @apply w-full border-collapse my-3;
+  max-width: 100% !important;
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.prose tbody,
+.prose thead {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.prose th {
+  @apply bg-muted border border-border px-1 py-2 text-left font-semibold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prose td {
+  @apply border border-border px-1 py-2;
+  word-break: break-word;
+  min-width: 50px;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Horizontal rule */
+.prose hr {
+  @apply border-border my-4;
+}
+
+/* Paragraph spacing - with overflow handling */
+.prose p {
+  @apply mb-2 last:mb-0 text-foreground;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Strong/Bold text */
+.prose strong {
+  @apply font-semibold text-foreground;
+  word-break: break-word;
+}
+
+/* Emphasis/Italic text */
+.prose em {
+  @apply italic text-foreground;
+  word-break: break-word;
+}
+
+/* Strikethrough */
+.prose del {
+  @apply line-through text-muted-foreground;
+}
+
+/* Task list items */
+.prose input[type="checkbox"] {
+  @apply mr-2 rounded border-border;
+}
+
+/* Image styles */
+.prose img {
+  @apply rounded-lg border border-border my-3 max-w-full;
+}
+
+/* Responsive adjustments for small screens */
+@media (max-width: 768px) {
+  .prose {
+    font-size: 0.875rem;
+  }
+  
+  .prose pre {
+    font-size: 0.75rem;
+    padding: 0.5rem;
+  }
+  
+  .prose h1 {
+    font-size: 1.25rem;
+  }
+  
+  .prose h2 {
+    font-size: 1.125rem;
+  }
+  
+  .prose h3 {
+    font-size: 1rem;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+  .prose {
+    font-size: 0.8125rem;
+  }
+  
+  .prose pre {
+    font-size: 0.6875rem;
+    padding: 0.375rem;
+  }
+}

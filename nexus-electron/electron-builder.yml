@@ -1,0 +1,132 @@
+appId: com.nexusai.desktop
+productName: NexusApp
+copyright: Copyright © 2026 NexusApp
+executableName: NexusApp
+
+directories:
+  output: build
+  buildResources: resources
+  
+# Important: Let electron-builder automatically detect these directories
+files:
+  - "dist"
+  - "node_modules"
+  - "package.json"
+  - "package-lock.json"
+
+asar: true
+asarUnpack:
+  - "**/node_modules/node-llama-cpp/**/*"
+  - "**/node_modules/@node-llama-cpp/**/*"
+  - "**/*.node"
+
+extraResources:
+  - from: ../openwebui-v1-frontend/dist
+    to: frontend
+    filter:
+      - "**/*"
+  - from: src/database/migrations
+    to: database/migrations
+    filter:
+      - "**/*.sql"
+  # MCP Runtime setup script (Mac only)
+  - from: setup-mac-python.sh
+    to: setup-mac-python.sh
+  # On Windows, we bundle the .exe runtime
+  - from: resources/python-runtime
+    to: python-runtime
+    filter:
+      - "**/*"
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+        - arm64
+  icon: resources/icon.ico
+  # artifactName: ${productName}-Setup-${version}.${ext}
+  artifactName: ${productName}.${ext}
+
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  allowElevation: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: NexusApp
+  uninstallDisplayName: NexusApp
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico
+
+mac:
+  target:
+    - dmg
+    - mas
+  icon: resources/icon.icns
+  category: public.app-category.productivity
+  artifactName: ${productName}.${ext}
+  
+  # Code Signing Configuration
+  # identity: "${CODE_SIGNING_IDENTITY}"
+  identity: "Raksha IT Australia Pty Ltd. (M87N76SDDB)"
+  
+  # Hardened Runtime (Required for notarization)
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  
+  # Enable Notarization
+  notarize: true
+  
+  # Entitlements Configuration
+  entitlements: entitlements.mac.plist
+  entitlementsInherit: entitlements.mac.inherit.plist
+
+# Script for Code Signing with Timestamp Server
+afterSign: notarize.js
+
+# ? Add MAS specific configuration
+mas:
+  entitlements: entitlements.mas.plist
+  entitlementsInherit: entitlements.mas.inherit.plist
+  provisioningProfile: provisioning_profile.provisionprofile
+  hardenedRuntime: true
+  category: public.app-category.productivity
+
+  # MAS specific binaries - allow only what's necessary
+  binaries: []
+
+  # MAS specific files - exclude problematic ones
+  files:
+    - "dist"
+    - "node_modules"
+    - "package.json"
+    - "package-lock.json"
+  
+  # Override extraResources for MAS - remove python-runtime and setup script
+  extraResources: []
+
+linux:
+  target:
+    - AppImage
+    - deb
+  icon: resources/icon.png
+  category: Utility
+  artifactName: ${productName}-${version}-${arch}.${ext}
+
+publish:
+  provider: github
+# To Upload on Private repo
+  owner: Tussle-Digital
+  repo: NexusAI_Personal
+
+# To Upload on Public repo  
+  # owner: Tussle-Digital
+  # repo: NexusAIApp
+
+# To Upload on dev-am-tussle repo
+  # owner: dev-am-tussle
+  # repo: NexusAI-desk-releases
+
+  releaseType: release

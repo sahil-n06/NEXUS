@@ -1,0 +1,570 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ensure all elements use border-box sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Root element fills viewport */
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Chat page gets fixed height, no scroll on wrapper */
+.chat-page-wrapper {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Global Scrollbar Styling - Light Mode */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Dark Mode Scrollbar */
+.dark ::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* Firefox Scrollbar */
+* {
+  scrollbar-color: #d1d5db transparent;
+  scrollbar-width: thin;
+}
+
+.dark * {
+  scrollbar-color: #4b5563 transparent;
+}
+
+/* Scrollable pages - must fill parent and allow scroll */
+.scrollable-page-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Custom scrollbar styling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(155, 155, 155, 0.5) transparent;
+}
+
+/* Smooth scrolling for all elements */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Critical overflow protection for chat layout */
+.chat-container {
+  min-height: 0;
+  /* Critical for flex children with overflow */
+}
+
+/* Ensure messages don't break layout */
+.message-container {
+  min-height: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(155, 155, 155, 0.5);
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(155, 155, 155, 0.7);
+}
+
+/* Dark mode scrollbar */
+.dark *::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  /* Internet Explorer 10+ */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+  /* Safari and Chrome */
+}
+
+.dark *::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+@layer base {
+  :root {
+    /* ============================================
+       CENTRALIZED THEME SYSTEM - OBSIDIAN GOLD
+       ============================================ */
+
+    /* Light Mode - Ivory Background */
+    --background: 40 20% 98%;
+    --foreground: 240 10% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
+
+    /* PRIMARY: Gold (#fbbf24) */
+    --primary: 45 93% 47%;
+    --primary-foreground: 0 0% 10%;
+
+    /* SECONDARY: Amber secondary */
+    --secondary: 45 93% 40%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* MUTED: Warm gray */
+    --muted: 40 10% 92%;
+    --muted-foreground: 215 16% 47%;
+
+    /* ACCENT: Gold */
+    --accent: 45 93% 47%;
+    --accent-foreground: 0 0% 10%;
+
+    /* DESTRUCTIVE: Red */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* BORDERS & INPUTS */
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 45 93% 47%;
+
+    --radius: 0.5rem;
+
+    /* ============================================
+       CENTRALIZED BUTTON & COLOR TOKENS
+       ============================================ */
+    --btn-primary-bg: #fbbf24;
+    --btn-primary-text: #000000;
+    --btn-primary-text-rgb: 0 0 0;
+    --btn-primary-hover: #f59e0b;
+    --btn-primary-active: #d97706;
+
+    --color-primary: #fbbf24;
+    --color-secondary: #f59e0b;
+    --color-hover: #f59e0b;
+    --color-active: #d97706;
+
+    --logo-color: #fbbf24;
+
+    /* ============================================
+       SIDEBAR COLORS - GOLD THEME
+       ============================================ */
+    --sidebar-background: 40 20% 96%;
+    --sidebar-foreground: 240 10% 10%;
+    --sidebar-primary: 45 93% 30%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 45 93% 47%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 220 13% 88%;
+    --sidebar-ring: 45 93% 47%;
+
+    /* ============================================
+       ADMIN DASHBOARD GRADIENTS - GOLD BASED
+       ============================================ */
+    --admin-gradient-emerald: linear-gradient(135deg, hsl(45 93% 47% / 0.1), hsl(45 93% 47% / 0.05));
+    --admin-gradient-amber: linear-gradient(135deg, hsl(45 93% 47% / 0.1), hsl(45 93% 47% / 0.05));
+    --admin-gradient-indigo: linear-gradient(135deg, hsl(45 93% 47% / 0.1), hsl(45 93% 47% / 0.05));
+    --admin-gradient-rose: linear-gradient(135deg, hsl(45 93% 47% / 0.1), hsl(45 93% 47% / 0.05));
+    --admin-gradient-violet: linear-gradient(135deg, hsl(45 93% 47% / 0.1), hsl(45 93% 47% / 0.05));
+
+    /* ============================================
+       SCROLLBAR - LIGHT MODE
+       ============================================ */
+    --scrollbar-track: 0 0% 95%;
+    --scrollbar-thumb: 45 93% 47%;
+    --scrollbar-thumb-hover: 45 93% 40%;
+  }
+
+  .dark {
+    /* ============================================
+       DARK MODE - OBSIDIAN & BRIGHT GOLD
+       ============================================ */
+    --background: 240 10% 2%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 10% 4%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 6%;
+    --popover-foreground: 0 0% 98%;
+
+    /* PRIMARY: Bright Gold */
+    --primary: 45 100% 50%;
+    --primary-foreground: 240 10% 2%;
+
+    /* SECONDARY: Muted Amber */
+    --secondary: 45 93% 30%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* MUTED: Dark Obsidian */
+    --muted: 240 10% 8%;
+    --muted-foreground: 240 5% 64%;
+
+    /* ACCENT: Gold */
+    --accent: 45 100% 50%;
+    --accent-foreground: 240 10% 2%;
+
+    /* DESTRUCTIVE */
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* BORDERS & INPUTS */
+    --border: 240 10% 12%;
+    --input: 240 10% 12%;
+    --ring: 45 100% 50%;
+
+    /* ============================================
+       DARK MODE SIDEBAR
+       ============================================ */
+    --sidebar-background: 240 10% 3%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 45 100% 50%;
+    --sidebar-primary-foreground: 240 10% 2%;
+    --sidebar-accent: 240 10% 10%;
+    --sidebar-accent-foreground: 45 100% 50%;
+    --sidebar-border: 240 10% 10%;
+    --sidebar-ring: 45 100% 50%;
+
+    /* ============================================
+       DARK MODE SCROLLBAR
+       ============================================ */
+    --scrollbar-track: 240 10% 2%;
+    --scrollbar-thumb: 45 100% 50%;
+    --scrollbar-thumb-hover: 45 100% 60%;
+  }
+
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    line-height: 1.6;
+  }
+
+  /* Typography base */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold leading-tight;
+  }
+
+  h1 {
+    @apply text-3xl md:text-4xl lg:text-5xl;
+  }
+
+  h2 {
+    @apply text-2xl md:text-3xl lg:text-4xl;
+  }
+
+  h3 {
+    @apply text-xl md:text-2xl;
+  }
+
+  /* Code styling */
+  code {
+    @apply font-mono text-sm bg-muted px-1.5 py-0.5 rounded;
+  }
+
+  pre {
+    @apply font-mono text-sm bg-muted p-4 rounded-lg overflow-auto;
+  }
+}
+
+@layer components {
+
+  /* Shimmer animation for loading states */
+  .animate-shimmer {
+    background: linear-gradient(90deg,
+        hsl(var(--muted)) 25%,
+        hsl(var(--muted-foreground) / 0.1) 50%,
+        hsl(var(--muted)) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  /* Reveal animations */
+  .reveal-in {
+    @apply opacity-100 translate-y-0 transition-all duration-700 ease-out;
+  }
+
+  .reveal-hidden {
+    @apply opacity-0 translate-y-8;
+  }
+
+  /* Button hover animations */
+  .btn-hover {
+    @apply transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg;
+  }
+
+  /* Text balance utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+/* Custom Scrollbar Styles - ChatGPT inspired */
+/* Webkit browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--scrollbar-track));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--scrollbar-thumb));
+  border-radius: 4px;
+  border: 1px solid hsl(var(--scrollbar-track));
+  transition: all 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--scrollbar-thumb-hover));
+}
+
+::-webkit-scrollbar-corner {
+  background: hsl(var(--scrollbar-track));
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--scrollbar-thumb)) hsl(var(--scrollbar-track));
+}
+
+/* Custom scrollbar for specific components */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--scrollbar-thumb)) hsl(var(--scrollbar-track));
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: hsl(var(--scrollbar-track));
+  border-radius: 4px;
+  margin: 2px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--scrollbar-thumb));
+  border-radius: 4px;
+  border: 1px solid hsl(var(--scrollbar-track));
+  transition: all 0.2s ease;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--scrollbar-thumb-hover));
+}
+
+/* Thin scrollbar variant for dialogs */
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: hsl(var(--scrollbar-track));
+  border-radius: 3px;
+  margin: 1px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--scrollbar-thumb));
+  border-radius: 3px;
+  transition: all 0.2s ease;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--scrollbar-thumb-hover));
+}
+
+@layer utilities {
+
+  /* Hide scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Dynamic branding utilities */
+  .btn-primary {
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--btn-primary-bg);
+    opacity: 0.9;
+  }
+
+  .text-brand {
+    color: var(--logo-color);
+  }
+
+  .border-brand {
+    border-color: var(--color-primary);
+  }
+
+  .bg-brand {
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+  }
+
+  /* Override default button styles for branded buttons */
+  .btn-brand {
+    background-color: var(--btn-primary-bg) !important;
+    color: var(--btn-primary-text) !important;
+    border: none;
+  }
+
+  .btn-brand:hover {
+    background-color: var(--btn-primary-bg) !important;
+    color: var(--btn-primary-text) !important;
+    opacity: 0.9;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Chat messages container - prevent overflow */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--muted-foreground) / 0.5);
+}
+
+pre {
+  color: hsl(var(--primary-foreground)) !important;
+}
+
+/* ✨ Shining/Shimmer Animation for Logo */
+@keyframes shine {
+  0% {
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1) drop-shadow(0 0 20px rgba(212, 175, 55, 0.3));
+  }
+  50% {
+    transform: scale(1.05) rotate(2deg);
+    filter: brightness(1.2) drop-shadow(0 0 40px rgba(212, 175, 55, 0.6));
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1) drop-shadow(0 0 20px rgba(212, 175, 55, 0.3));
+  }
+}
+
+.animate-shine {
+  animation: shine 2s ease-in-out infinite;
+}

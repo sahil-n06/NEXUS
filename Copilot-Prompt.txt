@@ -1,0 +1,216 @@
+=================================
+Layer - 1 
+=================================
+COPILOT MASTER INSTRUCTIONS — NexusApp (INDIVIDUAL USER EDITION)
+
+You are assisting in building a fully independent version of the Nexus Desktop Application.
+This project must NOT rely on or reference the previous OpenWebUI or Enterprise edition.
+Only update or create code inside this new branch.
+
+🔷 1. General Architecture Rules
+
+The application stack consists of:
+
+Electron (Main + Preload)
+
+React + TypeScript (Vite)
+
+Local SQLite DB using Drizzle ORM
+
+IPC-based service architecture
+
+Configurable Model system (OpenAI, Groq, Perplexity, Gemini, Local Ollama)
+
+All new code, DB files, and configs must exist under a folder:
+
+/nexus-electron/
+    db/
+    storage/
+    config/
+    logs/
+
+
+The application MUST run independently, without depending on old folders like:
+
+backend/
+
+offline/
+
+openwebui-backend/
+
+any old db like database.sqlite, localModels.db
+
+Before modifying or generating any code:
+Check if the functionality already exists in the current branch. If yes → update only what is necessary.
+If not → create the missing module cleanly.
+
+🔷 2. Database Rules
+Create NEW SQLite DB:
+/nexus-app/db/nexus.sqlite
+
+DB features to implement:
+
+user profile details
+
+saved API keys (OpenAI, Groq, Perplexity, Gemini, Custom)
+
+active model selection
+
+model registry table
+
+chat sessions
+
+message history
+
+app config table
+
+role-level preferences
+
+DB ORM:
+
+Use Drizzle ORM with SQLite.
+
+Model registry example:
+models: {
+  id: string;
+  provider: "openai" | "groq" | "perplexity" | "gemini" | "custom";
+  name: string;
+  active: boolean;
+  config: json;
+}
+
+🔷 3. File Structure Rules
+
+Copilot must maintain the existin file structures :
+
+🔷 4. IPC Rules
+
+Create IPC channels grouped by domain:
+
+ipc/config
+ipc/models
+ipc/auth
+ipc/chat
+ipc/storage
+ipc/system
+
+🔷 5. Local Storage Rules
+
+Inside /nexus-app/storage/, store:
+
+exported chats
+
+user avatars
+
+cache
+
+logs
+
+model metadata
+
+downloaded model files (future offline mode)
+
+🔷 6. API Key & Model Activation Logic
+
+Copilot MUST implement the following:
+
+User can add multiple API keys:
+
+openai
+
+groq
+
+perplexity
+
+gemini
+
+custom base URL models
+
+For each key:
+
+validate it
+
+fetch available models
+
+store them into DB
+
+mark selected models as active
+
+Auto-update logic:
+
+If model list exists:
+
+Update only missing or changed models
+
+No duplication
+
+🔷 7. Application Independence
+
+The app MUST BE completely self-contained:
+
+No external server
+
+No backend process outside Electron
+
+Only IPC + SQLite
+
+All configs must load from /nexus-app/config/app.json
+
+🔷 8. Migration Rules
+
+When writing new code:
+
+Do NOT delete existing working logic unless clearly wrong.
+
+If older code is partially correct, refactor it; do not rewrite fully.
+
+If older code belongs to previous enterprise architecture → ignore it.
+
+Check for duplicate code blocks or unused folders and clean if needed.
+
+🔷 9. What Copilot Should Always Do
+
+Keep code modular
+
+Follow TypeScript best practices
+
+Add useful comments
+
+Ensure error-handling for IPC
+
+Use descriptive folder names
+
+Validate API keys before activation
+
+Use ESLint-compliant formatting
+
+Follow secure storage patterns
+
+🔷 10. Naming Conventions
+App Name:
+NexusApp (Individual Edition)
+
+Local DB File:
+nexus.sqlite
+
+Local Storage Directory:
+/nexus-app
+
+Config File:
+app.json
+
+🟢 Your Copilot Must Always Ask Internal Questions Before Writing Code
+
+Before generating any file or updating code, Copilot should internally verify:
+
+“Does this module already exist?”
+
+“Is this a rewrite or update?”
+
+“Is this for the new independent app?”
+
+“Does this touch old enterprise code (if yes → skip)?”
+
+“Does this maintain backward compatibility inside this branch?”
+
+🟦 END OF MASTER INSTRUCTIONS
