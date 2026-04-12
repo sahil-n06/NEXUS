@@ -2,7 +2,7 @@
 
 <img src="nexus-electron/resources/icon.ico" alt="Nexus AI Logo" width="120" />
 
-# Nexus — Sovereign AI Desktop
+# Nexus — AI Desktop
 
 **The AI workspace that runs entirely on your silicon. No cloud required. No surveillance. No compromise.**
 
@@ -235,7 +235,7 @@ Outputs land in `nexus-electron/build/`.
 ## Project Structure
 
 ```
-SovereignAi/
+
 ├── nexus-electron/              # Electron main process
 │   ├── src/
 │   │   ├── main.ts             # App lifecycle entry point
