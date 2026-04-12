@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="nexus-electron/resources/nexus.png" alt="Nexus AI Logo" width="120" />
+<img src="nexus-electron/resources/icon.ico" alt="Nexus AI Logo" width="120" />
 
 # Nexus — Sovereign AI Desktop
 
